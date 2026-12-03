@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFCE0">
+  <meta name="theme-color" content="#F8F5F1">
   <title>Lakshay Kumar — now at lakshaykumar.com</title>
   <meta name="description" content="Lakshay Kumar, AI agent engineer in Bangalore. This site has moved: work, agents, talks and writing now live at lakshaykumar.com.">
   <link rel="canonical" href="https://lakshaykumar.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFEE89'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='15' font-weight='700' fill='%23000'%3ELK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E0D0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='15' font-weight='700' fill='%23F8F5F1'%3ELK%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lakshay Kumar">
   <meta property="og:title" content="Lakshay Kumar — now at lakshaykumar.com">
@@ -20,65 +20,72 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
+    /* Theme tokens from lakshaykumar.com */
     :root {
-      --cream: #FFFCE0;
-      --ink: #000;
-      --night: #252324;
-      --yellow: #FFEE89;
-      --line: #5E5A5B;
-      --night-ink: #F4F1DC;
-      --night-dim: #A9A5A0;
-      --gutter: clamp(16px, 2.8vw, 40px);
-      --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: oklch(97.2% .007 85);
+      --fg: oklch(16% .006 85);
+      --soft: oklch(33% .008 85);
+      --muted: oklch(49% .01 85);
+      --faint: oklch(70% .01 85);
+      --accent: oklch(67% .225 35);
+      --line-dark: oklch(97.2% .007 85 / .16);
+      --gutter: clamp(1.25rem, 4.5vw, 4rem);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --body: "Space Grotesk", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--sans);
-      background: var(--night);
-      color: var(--ink);
+      font-family: var(--body);
+      background: var(--fg);
+      color: var(--fg);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
+    ::selection { background: var(--accent); color: var(--fg); }
     a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
     /* ---------- top band ---------- */
-    .top { background: var(--cream); padding: 24px var(--gutter) clamp(40px, 5vw, 48px); }
+    .top { background: var(--bg); padding: 24px var(--gutter) clamp(40px, 5vw, 56px); }
 
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand {
-      font-weight: 700; font-size: clamp(20px, 2.2vw, 26px);
-      letter-spacing: 0.02em; text-transform: uppercase; line-height: 1;
-      display: inline-flex; align-items: center; gap: 2px;
+      font-family: var(--display); font-weight: 800; font-stretch: 94%;
+      font-size: clamp(20px, 2.2vw, 26px);
+      letter-spacing: -0.03em; line-height: 1;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .brand i { width: 7px; height: 7px; background: var(--ink); border-radius: 50%; display: inline-block; margin-left: 2px; transform: translateY(5px); }
+    .brand i { width: .5rem; height: .5rem; background: var(--accent); border-radius: 50%; display: inline-block; transform: translateY(5px); }
     .pill {
       display: flex; align-items: center; gap: 4px;
-      background: var(--ink); color: #fff;
-      padding: 4px 4px 4px 12px; border-radius: 4px;
+      background: var(--fg); color: var(--bg);
+      padding: 4px 4px 4px 12px;
     }
-    .pill a.lnk { font-size: 16px; padding: 8px 10px; border-radius: 3px; transition: color .15s ease; color: #EDEDED; }
-    .pill a.lnk:hover { color: var(--yellow); }
-    .pill :focus-visible, .dark :focus-visible { outline-color: var(--yellow); }
+    .pill a.lnk { font-size: 15px; padding: 8px 10px; transition: color .3s var(--ease); color: var(--bg); }
+    .pill a.lnk:hover { color: var(--accent); }
 
     .btn {
       display: inline-flex; align-items: center; gap: 10px;
-      background: var(--yellow); color: var(--ink);
-      font-weight: 500; font-size: 16px; line-height: 1;
-      padding: 12px 18px; border-radius: 3px;
-      transition: transform .15s ease, box-shadow .15s ease;
+      background: var(--accent); color: var(--fg);
+      border: 1px solid var(--accent);
+      font: 500 .9375rem/1 var(--body); letter-spacing: -.005em;
+      padding: 12px 18px;
+      transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
       white-space: nowrap;
     }
-    .btn svg { width: 16px; height: 16px; flex: none; }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 0 var(--ink); }
-    .btn-lg { font-size: 17px; padding: 16px 22px; border: 1.5px solid var(--ink); }
+    .btn svg { width: 16px; height: 16px; flex: none; transition: transform .3s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .pill .btn:hover { background: var(--bg); border-color: var(--bg); }
+    .btn-lg { font-size: 1.0625rem; padding: 16px 22px; background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .btn-lg:hover { background: var(--accent); border-color: var(--accent); color: var(--fg); }
 
     .hero {
       display: grid;
@@ -88,29 +95,32 @@
       margin-top: clamp(64px, 10vw, 136px);
     }
     h1 {
-      font-weight: 400;
-      font-size: clamp(3.25rem, 7vw, 6.25rem);
-      line-height: 0.95;
+      font-family: var(--display);
+      font-weight: 800; font-stretch: 94%;
+      font-size: clamp(3.5rem, 8.5vw, 8rem);
+      line-height: .92;
       letter-spacing: -0.045em;
       text-wrap: balance;
     }
+    h1 .dot { color: var(--accent); }
     .blurb {
-      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
       line-height: 1.22;
       letter-spacing: -0.02em;
-      max-width: 34ch;
+      color: var(--soft);
+      max-width: 32ch;
       text-wrap: pretty;
     }
-    .blurb strong { font-weight: 600; }
+    .blurb strong { font-weight: 500; color: var(--fg); }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
-    .actions .sub { font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-    .actions .sub:hover { border-bottom-width: 2px; }
+    .actions .sub { font-size: 15px; color: var(--fg); background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .3s var(--ease); }
+    .actions .sub:hover { background-size: 100% 2px; }
 
     /* ---------- dark band ---------- */
     .dark {
       flex: 1;
-      background: var(--night);
-      color: var(--night-ink);
+      background: var(--fg);
+      color: var(--bg);
       padding: clamp(48px, 6vw, 72px) var(--gutter);
       display: grid;
       grid-template-columns: minmax(220px, 300px) 1fr;
@@ -118,36 +128,39 @@
       align-items: stretch;
     }
     .side { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
-    .side .tag { font-size: 16px; line-height: 1.3; max-width: 22ch; }
+    .side .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.6; color: var(--faint); max-width: 24ch; }
     .side ul { list-style: none; }
     .side li a, .side li span {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-top: 1px solid var(--line);
-      font-size: 16px; color: var(--night-ink);
+      padding: 12px 0; border-top: 1px solid var(--line-dark);
+      font-size: 16px; color: var(--bg);
     }
-    .side li a:hover { color: var(--yellow); }
-    .side li a::after { content: "→"; color: var(--night-dim); transition: transform .15s ease, color .15s ease; }
-    .side li a:hover::after { transform: translateX(3px); color: var(--yellow); }
+    .side li a:hover { color: var(--accent); }
+    .side li a::after { content: "→"; color: var(--faint); transition: transform .3s var(--ease), color .3s var(--ease); }
+    .side li a:hover::after { transform: translateX(3px); color: var(--accent); }
 
     .art { display: flex; align-items: center; min-width: 0; }
-    .art svg { width: 100%; height: auto; display: block; color: var(--line); overflow: visible; }
-    .art text { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; fill: var(--night-dim); stroke: none; text-transform: uppercase; }
-    .art .accent { fill: var(--yellow); fill-opacity: .55; stroke: var(--yellow); stroke-opacity: .7; }
-    .art .flow { stroke: var(--yellow); stroke-width: 1.25; stroke-dasharray: 4 10; animation: flow 1.6s linear infinite; opacity: .85; }
-    .art .pulse { fill: var(--yellow); animation: pulse 2.4s ease-in-out infinite; }
+    .art svg { width: 100%; height: auto; display: block; color: oklch(70% .01 85 / .45); overflow: visible; }
+    .art .k { fill: var(--fg); }
+    .art .k2 { fill: oklch(97.2% .007 85 / .08); }
+    .art text { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; fill: var(--faint); stroke: none; text-transform: uppercase; }
+    .art .accent { fill: var(--accent); fill-opacity: .6; stroke: var(--accent); stroke-opacity: .8; }
+    .art .flow { stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 4 10; animation: flow 1.6s linear infinite; opacity: .9; }
+    .art .pulse { fill: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
     @keyframes flow { to { stroke-dashoffset: -28; } }
-    @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+    @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
 
     footer {
-      background: var(--night); color: var(--night-dim);
+      background: var(--fg); color: var(--faint);
       padding: 0 var(--gutter) 24px;
-      font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font: 400 12px/1.5 var(--mono); letter-spacing: .04em;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    footer a:hover { color: var(--yellow); }
+    footer a:hover { color: var(--accent); }
 
     @media (prefers-reduced-motion: reduce) {
       .art .flow, .art .pulse { animation: none; }
-      .btn, .side li a::after { transition: none; }
+      .btn, .btn svg, .side li a::after, .actions .sub { transition: none; }
     }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; align-items: start; }
@@ -158,7 +171,7 @@
     @media (max-width: 640px) {
       .pill { padding-left: 4px; }
       .pill a.lnk { display: none; }
-      .pill .btn { padding: 10px 12px; font-size: 15px; }
+      .pill .btn { padding: 10px 12px; }
       .pill .btn .long { display: none; }
     }
     @media (min-width: 641px) { .pill .btn .short { display: none; } }
@@ -182,7 +195,7 @@
     </nav>
 
     <main class="hero">
-      <h1>I’ve moved.</h1>
+      <h1>I’ve moved<span class="dot">.</span></h1>
       <div>
         <p class="blurb">This site is retired. My work, the agents I build, talks and writing now live in one place: <strong>lakshaykumar.com</strong>.</p>
         <div class="actions">
@@ -198,7 +211,7 @@
 
   <section class="dark" aria-label="What I do">
     <div class="side">
-      <p class="tag">AI agent engineer.<br>Bangalore, IN.</p>
+      <p class="tag">AI agent engineer<br>Bangalore, IN</p>
       <ul>
         <li><span>Production multi-agent systems</span></li>
         <li><span>RAG copilots for enterprise docs</span></li>
@@ -214,20 +227,20 @@
         <path d="M0 200v60M1000 200v60"/>
 
         <!-- input -->
-        <rect x="30" y="180" width="110" height="100" rx="6" fill="#252324"/>
+        <rect x="30" y="180" width="110" height="100" rx="6" class="k"/>
         <rect x="44" y="194" width="82" height="44" rx="3"/>
         <path d="M54 210h44M54 222h30"/>
         <circle class="pulse" cx="62" cy="258" r="4"/>
         <text x="85" y="304" text-anchor="middle">query</text>
 
         <!-- screw -->
-        <g><circle cx="172" cy="230" r="13" fill="#252324"/><path d="M163 221l18 18M181 221l-18 18"/></g>
+        <g><circle cx="172" cy="230" r="13" class="k"/><path d="M163 221l18 18M181 221l-18 18"/></g>
 
         <!-- planner -->
-        <rect x="205" y="70" width="170" height="320" rx="26" fill="#252324"/>
+        <rect x="205" y="70" width="170" height="320" rx="26" class="k"/>
         <rect x="217" y="82" width="146" height="296" rx="18"/>
         <circle cx="290" cy="190" r="62"/>
-        <path d="M252 158a54 54 0 0 1 76 0l-10 18a34 34 0 0 0-56 0z" fill="#3A3738"/>
+        <path d="M252 158a54 54 0 0 1 76 0l-10 18a34 34 0 0 0-56 0z" class="k2"/>
         <path d="M228 190h124"/>
         <path d="M262 300v38a10 10 0 0 0 20 0v-38M298 300v38a10 10 0 0 0 20 0v-38"/>
         <circle class="accent" cx="272" cy="322" r="9"/>
@@ -235,10 +248,10 @@
         <text x="290" y="412" text-anchor="middle">planner</text>
 
         <!-- screw -->
-        <g><circle cx="408" cy="230" r="13" fill="#252324"/><path d="M399 221l18 18M417 221l-18 18"/></g>
+        <g><circle cx="408" cy="230" r="13" class="k"/><path d="M399 221l18 18M417 221l-18 18"/></g>
 
         <!-- tools -->
-        <rect x="440" y="40" width="246" height="380" fill="#252324"/>
+        <rect x="440" y="40" width="246" height="380" class="k"/>
         <path d="M440 52h246M440 408h246M522 40v380M604 40v380"/>
         <path d="M452 40v12M470 40v12M488 40v12M534 40v12M552 40v12M570 40v12M616 40v12M634 40v12M652 40v12M452 408v12M470 408v12M534 408v12M552 408v12M616 408v12M652 408v12"/>
         <circle cx="481" cy="96" r="20"/><circle cx="563" cy="96" r="20"/><circle cx="645" cy="96" r="20"/>
@@ -253,10 +266,10 @@
         <text x="563" y="444" text-anchor="middle">tools</text>
 
         <!-- screw -->
-        <g><circle cx="718" cy="230" r="13" fill="#252324"/><path d="M709 221l18 18M727 221l-18 18"/></g>
+        <g><circle cx="718" cy="230" r="13" class="k"/><path d="M709 221l18 18M727 221l-18 18"/></g>
 
         <!-- executor -->
-        <rect x="750" y="100" width="110" height="260" fill="#252324"/>
+        <rect x="750" y="100" width="110" height="260" class="k"/>
         <path d="M786 100v260M823 100v260M750 230h110"/>
         <g>
           <circle cx="768" cy="126" r="11"/><circle cx="805" cy="126" r="11"/><circle cx="842" cy="126" r="11"/>
@@ -269,10 +282,10 @@
         <text x="805" y="384" text-anchor="middle">executor</text>
 
         <!-- screw -->
-        <g><circle cx="890" cy="230" r="13" fill="#252324"/><path d="M881 221l18 18M899 221l-18 18"/></g>
+        <g><circle cx="890" cy="230" r="13" class="k"/><path d="M881 221l18 18M899 221l-18 18"/></g>
 
         <!-- output -->
-        <rect x="918" y="186" width="70" height="88" rx="6" fill="#252324"/>
+        <rect x="918" y="186" width="70" height="88" rx="6" class="k"/>
         <path d="M932 206h42M932 218h42M932 230h26"/>
         <circle class="accent" cx="953" cy="254" r="6"/>
         <text x="953" y="298" text-anchor="middle">answer</text>
